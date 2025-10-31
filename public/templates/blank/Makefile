@@ -1,12 +1,9 @@
-# Butano GBA Game Example
-
 TARGET       :=  $(notdir $(CURDIR))
 BUILD        :=  build
-LIBBUTANO    :=  butano/butano
-PYTHON       :=  python
-YARN         :=  yarn
-SOURCES      :=  src
-INCLUDES     :=  include
+LIBBUTANO    :=  $(or $(LIBBUTANO), butano/butano)
+PYTHON       :=  $(or $(PYTHON), python)
+SOURCES      :=  $(or $(SOURCES), src)
+INCLUDES     :=  $(or $(INCLUDES), include)
 DATA         :=
 GRAPHICS     :=  graphics
 AUDIO        :=  audio
@@ -14,18 +11,18 @@ AUDIOBACKEND :=  maxmod
 AUDIOTOOL    :=
 DMGAUDIO     :=  dmg_audio
 DMGAUDIOBACKEND :=  default
-ROMTITLE     :=  GBA Studio 2D Sample Game
-ROMCODE      :=  MOFS
-USERFLAGS    :=
-USERCXXFLAGS :=
-USERASFLAGS  :=
-USERLDFLAGS  :=
-USERLIBDIRS  :=
-USERLIBS     :=
-DEFAULTLIBS  :=
-STACKTRACE   :=
-USERBUILD    :=
-EXTTOOL      :=
+ROMTITLE     :=  $(or $(ROMTITLE), GBA Studio 2D Sample Game)
+ROMCODE      :=  $(or $(ROMCODE), MOFS)
+USERFLAGS    :=  $(or $(USERFLAGS), )
+USERCXXFLAGS :=  $(or $(USERCXXFLAGS), )
+USERASFLAGS  :=  $(or $(USERASFLAGS), )
+USERLDFLAGS  :=  $(or $(USERLDFLAGS), )
+USERLIBDIRS  :=  $(or $(USERLIBDIRS), )
+USERLIBS     :=  $(or $(USERLIBS), )
+DEFAULTLIBS  :=  $(or $(DEFAULTLIBS), )
+STACKTRACE   :=  $(or $(STACKTRACE), )
+USERBUILD    :=  $(or $(USERBUILD), )
+EXTTOOL      :=  $(or $(EXTTOOL), )
 
 ifneq (,$(wildcard ./.env))
   include .env
