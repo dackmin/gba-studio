@@ -67,9 +67,9 @@ const Actor = ({
         <div className="relative w-full h-full">
           <div
             className={classNames(
-              'absolute bg-pink-500/50 border-2',
-              'border-pink-500 z-2 w-full h-full top-0 left-0',
-              { 'bg-pink-500/70': selectedItem === actor }
+              'absolute hover:border-1 border-(--accent-9)',
+              'z-2 w-full h-full top-0 left-0',
+              { 'border-1': selectedItem === actor }
             )}
             onClick={onSelect}
           />
