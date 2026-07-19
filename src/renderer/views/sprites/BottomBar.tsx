@@ -181,7 +181,6 @@ const BottomBar = () => {
           <div className="py-2 px-3">
             <Text>Frames</Text>
           </div>
-          <div>{ JSON.stringify(selectedAnimation) }</div>
           <FramesField
             value={frames}
             onValueChange={onFramesChange}
