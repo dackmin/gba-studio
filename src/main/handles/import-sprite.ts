@@ -2,10 +2,10 @@ import path from 'node:path';
 import fsp from 'node:fs/promises';
 
 import type { IpcMainInvokeEvent } from 'electron';
-import slugify from 'slugify';
 
-import { GameSpriteFile } from '../../types';
+import type { GameSpriteFile } from '../../types';
 import { sanitizeSprite } from '../sanitize';
+import { toFileSlug } from '../../helpers';
 
 export default async function (
   _: IpcMainInvokeEvent,
@@ -15,27 +15,23 @@ export default async function (
 ) {
   const projectDir = path.dirname(projectPath);
   const fileExt = path.extname(filePath);
-  const fileName = slugify(path.basename(filePath, fileExt), {
-    lower: true,
-    strict: true,
-    replacement: '_',
-  });
+  const fileName = toFileSlug(spriteInfo.name ?? path.basename(filePath, fileExt));
 
   // Copy sprite into project/graphics
   const graphicsDir = path.join(projectDir, 'graphics');
   await fsp.mkdir(graphicsDir, { recursive: true });
 
   try {
-    await fsp.access(path.join(projectDir, '.gbastudio/tmp/import/sprite-temp.bmp'));
+    await fsp.access(path.join(projectDir, '.gbastudio/tmp/import/temp.bmp'));
     await fsp.copyFile(
-      path.join(projectDir, '.gbastudio/tmp/import/sprite-temp.bmp'),
-      path.join(graphicsDir, fileName + fileExt),
+      path.join(projectDir, '.gbastudio/tmp/import/temp.bmp'),
+      path.join(graphicsDir, fileName + '.bmp'),
     );
-    await fsp.rm(path.join(projectDir, '.gbastudio/tmp/import/sprite-temp.bmp'));
+    await fsp.rm(path.join(projectDir, '.gbastudio/tmp/import/temp.bmp'));
   } catch {
     await fsp.copyFile(
       filePath,
-      path.join(graphicsDir, fileName + fileExt),
+      path.join(graphicsDir, fileName + '.bmp'),
     );
   }
 
@@ -53,7 +49,7 @@ export default async function (
   } catch {}
 
   spriteInfo.name = fileName;
-  spriteInfo.path = path.relative(projectDir, path.join(graphicsDir, fileName + fileExt));
+  spriteInfo.path = path.relative(projectDir, path.join(graphicsDir, fileName + '.bmp'));
   spriteInfo._file = contentFileName;
 
   return await sanitizeSprite(spriteInfo);

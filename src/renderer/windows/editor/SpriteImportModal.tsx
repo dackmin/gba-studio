@@ -1,9 +1,9 @@
 import { type Ref, useCallback, useImperativeHandle, useState } from 'react';
 import { Dialog } from '@radix-ui/themes';
 
+import { ModalContext, type ModalContextType } from '../../services/contexts';
 import DialogClose from '../../components/DialogClose';
 import SpriteImportForm from './SpriteImportForm';
-import { ModalContext, ModalContextType } from '../../services/contexts';
 
 export interface SpriteImportModalRef {
   open: () => void;

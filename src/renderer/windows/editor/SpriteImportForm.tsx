@@ -12,11 +12,11 @@ import {
 } from '@radix-ui/themes';
 import { InfoCircledIcon, MagnifyingGlassIcon } from '@radix-ui/react-icons';
 
+import type { GameSpriteFile, SpriteBitmap } from '../../../types';
+import { getTilesCount, toFileSlug } from '../../../helpers';
 import { useApp, useDelayedValue, useModal, useSprite } from '../../services/hooks';
 import Sprite from '../../components/Sprite';
-import { GameSpriteFile, SpriteBitmap } from '../../../types';
 import ChecklistItem from '../../components/ChecklistItem';
-import { getTilesCount } from '../../../helpers';
 
 export interface SpriteImportFormState {
   // Internal
@@ -25,6 +25,7 @@ export interface SpriteImportFormState {
   preview?: SpriteBitmap;
   // Form
   path: string;
+  name: string;
   width: number;
   height: number;
 }
@@ -39,6 +40,7 @@ const SpriteImportForm = () => {
     preview: undefined,
     // Form
     path: '',
+    name: '',
     width: 0,
     height: 0,
   });
@@ -62,7 +64,7 @@ const SpriteImportForm = () => {
     if (file) {
       dispatch({ fetching: true });
 
-      const imageContent = await window.electron.loadImage(projectPath, file);
+      const imageContent = await window.electron.loadImage(projectPath, file, 'sprite');
 
       const width = imageContent.width > imageContent.height
         ? imageContent.height : imageContent.width;
@@ -71,6 +73,7 @@ const SpriteImportForm = () => {
 
       dispatch({
         path: file,
+        name: toFileSlug(file.split('/').pop()?.split('.').shift() ?? 'untitled'),
         preview: imageContent,
         width,
         height,
@@ -106,8 +109,9 @@ const SpriteImportForm = () => {
   ]), [tilesCount, state.preview]);
 
   const canSubmit = useCallback(() => (
-    canEdit() && !!state.path && !!state.width && !!state.height && checklist.every(c => c === true)
-  ), [canEdit, state.path, state.width, state.height, checklist]);
+    canEdit() && !!state.path && !!state.width && !!state.height && !!state.name &&
+    checklist.every(c => c === true)
+  ), [canEdit, state.path, state.width, state.height, state.name, checklist]);
 
   const onImport = useCallback(async () => {
     if (!canSubmit()) {
@@ -141,6 +145,14 @@ const SpriteImportForm = () => {
     state.path, state.width, state.height,
   ]);
 
+  const openParentFolder = useCallback(async () => {
+    if (!state.path) {
+      return;
+    }
+
+    await window.electron.openParentFolder(projectPath, state.path);
+  }, [state.path, projectPath]);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -164,44 +176,60 @@ const SpriteImportForm = () => {
             <Callout.Icon>
               <InfoCircledIcon />
             </Callout.Icon>
-            <Callout.Text>
-              This sprite is already in your project folder, its configuration will be updated
-              instead of creating a new one.
+            <Callout.Text className="flex flex-col items-start gap-2">
+              <Text>
+                This sprite is already in your project folder, its configuration will be updated
+                instead of creating a new one.
+              </Text>
+              <Button type="button" size="1" onClick={openParentFolder}>
+                Open folder
+              </Button>
             </Callout.Text>
           </Callout.Root>
         ) }
       </div>
       { state.path && (
-        <div className="flex items-center gap-2">
-          <div className="flex-auto flex flex-col gap-2">
-            <Text size="1" className="text-slate">Frame width</Text>
+        <>
+          <div className="flex flex-col gap-2">
+            <Text size="1" className="text-slate">Name</Text>
             <TextField.Root
-              value={state.width ?? 0}
-              type="number"
-              onChange={onInputChange.bind(null, 'width')}
-              placeholder="0"
+              value={state.name}
+              onChange={onInputChange.bind(null, 'name')}
+              placeholder="My sprite name"
               disabled={!canEdit()}
-            >
-              <TextField.Slot side="right" className="text-slate!">
-                <Text>px</Text>
-              </TextField.Slot>
-            </TextField.Root>
+            />
           </div>
-          <div className="flex-auto flex flex-col gap-2">
-            <Text size="1" className="text-slate">Frame height</Text>
-            <TextField.Root
-              value={state.height ?? 0}
-              type="number"
-              onChange={onInputChange.bind(null, 'height')}
-              placeholder="0"
-              disabled={!canEdit()}
-            >
-              <TextField.Slot side="right" className="text-slate!">
-                <Text>px</Text>
-              </TextField.Slot>
-            </TextField.Root>
+          <div className="flex items-center gap-2">
+            <div className="flex-auto flex flex-col gap-2">
+              <Text size="1" className="text-slate">Frame width</Text>
+              <TextField.Root
+                value={state.width ?? 0}
+                type="number"
+                onChange={onInputChange.bind(null, 'width')}
+                placeholder="0"
+                disabled={!canEdit()}
+              >
+                <TextField.Slot side="right" className="text-slate!">
+                  <Text>px</Text>
+                </TextField.Slot>
+              </TextField.Root>
+            </div>
+            <div className="flex-auto flex flex-col gap-2">
+              <Text size="1" className="text-slate">Frame height</Text>
+              <TextField.Root
+                value={state.height ?? 0}
+                type="number"
+                onChange={onInputChange.bind(null, 'height')}
+                placeholder="0"
+                disabled={!canEdit()}
+              >
+                <TextField.Slot side="right" className="text-slate!">
+                  <Text>px</Text>
+                </TextField.Slot>
+              </TextField.Root>
+            </div>
           </div>
-        </div>
+        </>
       ) }
       { state.fetching ? (
         <div className="flex items-center justify-center">
