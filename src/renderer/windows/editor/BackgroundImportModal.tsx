@@ -48,7 +48,7 @@ const BackgroundImportModal = ({
             <DialogClose />
           </Dialog.Close>
           <Dialog.Title align="center" className="pb-4">
-            Import background
+            Import Background
           </Dialog.Title>
           <BackgroundImportForm />
         </Dialog.Content>
