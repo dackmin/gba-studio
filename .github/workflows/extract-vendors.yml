@@ -12,6 +12,7 @@ on:
         options:
           - devkitPro
           - python
+          - make
       os:
         description: 'Operating system'
         required: true
@@ -50,13 +51,35 @@ jobs:
           docker pull devkitpro/devkitarm:20260610
           sudo mkdir -p /opt/devkitpro
           docker run --rm devkitpro/devkitarm:20260610 tar -C /opt -cf - devkitpro | sudo tar -C /opt -xf -
+      - name: Extract make (linux)
+        if: matrix.label == 'linux' && inputs.vendor == 'make'
+        run: |
+          mkdir -p .vendors/make/bin
+          docker run --rm devkitpro/devkitarm:20260610 cat /usr/bin/make > .vendors/make/bin/make
+          chmod +x .vendors/make/bin/make
+          .vendors/make/bin/make --version
       - name: Setup MSYS2 (windows)
-        if: matrix.label == 'win32' && inputs.vendor == 'devkitPro'
+        if: matrix.label == 'win32' && (inputs.vendor == 'devkitPro' || inputs.vendor == 'make')
         uses: msys2/setup-msys2@v2
         with:
           msystem: MSYS
           update: true
-          install: tar
+          install: tar make
+      - name: Extract make (windows)
+        if: matrix.label == 'win32' && inputs.vendor == 'make'
+        shell: msys2 {0}
+        run: |
+          dest="$(cygpath -u "$GITHUB_WORKSPACE")/.vendors/make"
+          mkdir -p "$dest/usr/bin" "$dest/tmp"
+          bins="make sh bash env rm mkdir mktemp tr sed cat cp mv touch ls grep uname dirname basename head tail sort printf echo true false test"
+          for bin in $bins; do
+            cp "/usr/bin/$bin.exe" "$dest/usr/bin/"
+          done
+          for bin in $bins; do
+            ldd "/usr/bin/$bin.exe"
+          done | awk '$3 ~ /^\/usr\/bin\// { print $3 }' | sort -u | xargs -I{} cp {} "$dest/usr/bin/"
+          ls -la "$dest/usr/bin"
+          "$dest/usr/bin/make.exe" --version
       - name: Install devkitPro (windows)
         if: matrix.label == 'win32' && inputs.vendor == 'devkitPro'
         shell: msys2 {0}
@@ -84,6 +107,19 @@ jobs:
           sudo installer -pkg "$RUNNER_TEMP/devkitpro-pacman-installer.pkg" -target /
           sudo dkp-pacman -Sy --noconfirm
           sudo dkp-pacman -S --noconfirm gba-dev
+      - name: Build make (macOS)
+        if: matrix.label == 'darwin' && inputs.vendor == 'make'
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/make.tar.gz" https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz
+          echo "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3  $RUNNER_TEMP/make.tar.gz" | shasum -a 256 -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/make.tar.gz"
+          cd "$RUNNER_TEMP/make-4.4.1"
+          ./configure --disable-nls --without-guile CFLAGS="-O2 -mmacosx-version-min=11.0"
+          make -j"$(sysctl -n hw.ncpu)"
+          strip make
+          mkdir -p "$GITHUB_WORKSPACE/.vendors/make/bin"
+          cp make "$GITHUB_WORKSPACE/.vendors/make/bin/make"
+          "$GITHUB_WORKSPACE/.vendors/make/bin/make" --version
       - name: Install dependencies
         run: yarn install
       - name: Extract Vendor
