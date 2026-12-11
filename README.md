@@ -27,10 +27,10 @@ Download the latest build for your platform from the [build action pipeline](htt
 - [x] Side scroller scene type
 - [x] Auto updater
 - [x] Point & click scene type
-- [ ] Shooter scene type
+- [x] Shooter scene type
+- [x] Plugins
 - [ ] Parallax backgrounds
 - [ ] Sound editor
-- [ ] Plugins
 
 ## Development
 
