@@ -73,4 +73,5 @@ export default async function removeVendorsPlugin (opts: {
   await removeButano(vendorsPath);
   await removePackagedVendor(path.join(vendorsPath, 'devkitPro'));
   await removePackagedVendor(path.join(vendorsPath, 'python'));
+  await removePackagedVendor(path.join(vendorsPath, 'make'));
 }
