@@ -79,7 +79,6 @@ jobs:
             ldd "/usr/bin/$bin.exe"
           done | awk '$3 ~ /^\/usr\/bin\// { print $3 }' | sort -u | xargs -I{} cp {} "$dest/usr/bin/"
           ls -la "$dest/usr/bin"
-          "$dest/usr/bin/make.exe" --version
       - name: Install devkitPro (windows)
         if: matrix.label == 'win32' && inputs.vendor == 'devkitPro'
         shell: msys2 {0}
