@@ -26,6 +26,7 @@
     "lint": "oxlint",
     "bundle:devkitPro": "node ./scripts/extract-vendor.ts devkitPro",
     "bundle:python": "node ./scripts/extract-vendor.ts python",
+    "bundle:make": "node ./scripts/extract-vendor.ts make",
     "shasum": "node ./scripts/shasum.ts",
     "release": "commit-and-tag-version && git push --follow-tags",
     "prepack": "yarn lint && yarn tsc"

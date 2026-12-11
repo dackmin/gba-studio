@@ -22,6 +22,11 @@ const vendorPaths: Record<string, Record<string, string>> = {
     win32: 'node_modules/@bjia56/portable-python-3.13/python-headless-3.13.9-windows-x86_64',
     linux: 'node_modules/@bjia56/portable-python-3.13/python-headless-3.13.9-linux-x86_64',
   },
+  make: {
+    darwin: '.vendors/make',
+    win32: '.vendors/make',
+    linux: '.vendors/make',
+  },
 };
 
 const vendorFiles: Record<string, string[]> = {
@@ -56,6 +61,11 @@ const vendorFiles: Record<string, string[]> = {
     'lib',
     'share',
   ],
+  make: [
+    'bin',
+    'usr',
+    'tmp',
+  ],
 };
 
 const vendorPath = customVendorPath || vendorPaths[vendorName][platform];
@@ -79,6 +89,8 @@ if (!files) {
       console.warn(`File not found: ${file} in ${vendorPath}, skipping...`, (e as Error).message);
     }
   }
+
+  await fsp.mkdir(targetPath, { recursive: true });
 
   await tar.create({
     gzip: true,

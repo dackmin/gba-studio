@@ -156,3 +156,5 @@ public/vendors/*/linux/**
 # Fixtures
 tests/fixtures/**/out
 tests/fixtures/**/.gbastudio
+
+.vendors
