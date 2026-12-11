@@ -21,6 +21,11 @@ const packagesShasum: Record<string, Record<string, string>> = {
     win32: '1844cf69c5604c3b1fdbb8c9a0b59d3c68bddda29cd502524d43c7530546b882',
     linux: '71b44294295b7b32370f80a1246d3a8160caf18f28a1886be1bb747ba45acc46',
   },
+  make: {
+    darwin: 'ec45dd28ade66d10396a3d9f39894929b902ee76106c62a24b2c6a45022840d4',
+    win32: 'fcd78a4db83a869e58f46b9b9e8f176658683d98d3cb7961ff740c9ed2ec10f9',
+    linux: '5c228c9babe9b1fee709bb0d844875530bf773b9e9897b360c6dd82b5c2a6cc3',
+  },
 };
 
 async function getFileHash (buffer: Buffer) {
@@ -208,6 +213,10 @@ export function getVendorExecutable (vendorName: string) {
     case 'python':
       return path.join(getVendorPath('python'), 'bin', 'python') +
         (process.platform === 'win32' ? '.exe' : '3');
+    case 'make':
+      return process.platform === 'win32'
+        ? path.join(getVendorPath('make'), 'usr', 'bin', 'make.exe')
+        : path.join(getVendorPath('make'), 'bin', 'make');
     default:
       return '';
   }
@@ -230,6 +239,22 @@ async function checkPython (
   });
 
   build.events.onSuccess(version.trim() + ' found');
+}
+
+async function checkMake (
+  build: Build,
+) {
+  if (build.controller?.signal.aborted) {
+    return;
+  }
+
+  const version = await runCommand(getVendorExecutable('make'), ['--version'], {
+    cwd: path.dirname(build.projectPath),
+    build,
+    log: false,
+  });
+
+  build.events.onSuccess(version.trim().split('\n')[0] + ' found');
 }
 
 async function checkDevkitPro (
@@ -280,4 +305,7 @@ export async function checkDependencies (
   }
 
   await checkDevkitPro(build);
+
+  await checkPackagedVendor('make', build);
+  await checkMake(build);
 }
