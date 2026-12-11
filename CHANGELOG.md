@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.13.1](https://github.com/dackmin/gba-studio/compare/v0.13.0...v0.13.1) (2026-12-11)
+
+### Bug Fixes
+
+* also bundle make ([89a6b65](https://github.com/dackmin/gba-studio/commit/89a6b6501ecb2fc38d4b129000746dbf27154d53))
+* correctly remove make archive before notarizing ([0e2d312](https://github.com/dackmin/gba-studio/commit/0e2d3125d12e288377fbc9948c9efdf8bb4a2653))
+* upgrade butano ([6546e3a](https://github.com/dackmin/gba-studio/commit/6546e3abfa79ce87c3a2434944e03acdd41b5a0e))
+* use bundled make on build ([67efa66](https://github.com/dackmin/gba-studio/commit/67efa66e10b2a9c7a00dccc7f3709836e2bf3a82))
+
 ## [0.13.0](https://github.com/dackmin/gba-studio/compare/v0.12.0...v0.13.0) (2026-11-18)
 
 ### Features
