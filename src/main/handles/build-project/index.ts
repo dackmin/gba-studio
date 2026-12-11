@@ -198,12 +198,19 @@ export async function buildProject (
   }
 
   // Run make
-  await runCommand('make', [
+  const make = getVendorExecutable('make');
+
+  await runCommand(make, [
     ...cores > 1 && !firstBuild ? [`-j${cores.toString()}`] : [],
   ], {
     cwd: getBuildDir(build),
     build,
-  });
+  }, process.platform === 'win32' ? {
+    env: {
+      ...process.env,
+      PATH: path.dirname(make) + path.delimiter + process.env.PATH,
+    },
+  } : undefined);
 
   const finalGamePath = path.join(
     path.dirname(build.projectPath),
