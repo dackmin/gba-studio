@@ -29,13 +29,11 @@ export default async function (
   await fsp.mkdir(graphicsDir, { recursive: true });
 
   const image = await Jimp.read(filePath);
-  // @ts-expect-error - jimp is weird
   resizeToFit(image, 'background');
 
   // Backgrounds can't be customized by users (no transparency color picker), so the transparent
   // color is always the default one, and artwork pixels matching it must never be keyed out: only
   // actually transparent pixels (transparent PNG holes and resize padding) are.
-  // @ts-expect-error - jimp is weird
   const { buffer: bmpBuffer } = await toBmp(image, {
     transparentColor: BACKGROUND_TRANSPARENT_COLOR,
     matchTransparent: false,

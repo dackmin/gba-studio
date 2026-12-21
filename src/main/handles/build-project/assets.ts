@@ -303,7 +303,6 @@ export async function checkTransparencyColor (
     .subarray(54, 57).toString('hex');
 
   if (sprite.transparentColor !== destinationTransparencyColor) {
-    // @ts-expect-error - jimp is weird
     const { buffer } = await toBmp(destinationImage, {
       transparentColor: sprite.transparentColor,
     });

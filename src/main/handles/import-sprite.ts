@@ -28,10 +28,8 @@ export default async function (
   await fsp.mkdir(graphicsDir, { recursive: true });
 
   const image = await Jimp.read(filePath);
-  // @ts-expect-error - jimp is weird
   resizeToFit(image, 'sprite');
 
-  // @ts-expect-error - jimp is weird
   const { buffer: bmpBuffer } = await toBmp(image, {
     transparentColor: spriteInfo?.transparentColor,
   });

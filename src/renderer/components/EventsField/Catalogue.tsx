@@ -46,6 +46,8 @@ const Catalogue = ({
         )
       )),
     }))
+  // We explicitly want to relist events when plugins change
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [search, filter, plugins]);
 
   const eventsCount = useMemo(() => (

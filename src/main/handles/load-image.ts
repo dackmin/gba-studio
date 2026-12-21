@@ -24,7 +24,6 @@ export default async function (
   const originalWidth = image.bitmap.width;
   const originalHeight = image.bitmap.height;
 
-  // @ts-expect-error - jimp is weird
   const { resized } = resizeToFit(image, mode);
 
   // Backgrounds can't be customized by users (no transparency color picker), so the transparent
@@ -34,7 +33,6 @@ export default async function (
     ? { transparentColor: BACKGROUND_TRANSPARENT_COLOR, matchTransparent: false }
     : { transparentColor: opts?.transparencyColor };
 
-  // @ts-expect-error - jimp is weird
   const { buffer: bmpBuffer, tiles: totalTiles, transparentColor } = await toBmp(image, bmpOptions);
 
   let layout;

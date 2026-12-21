@@ -20,7 +20,11 @@ const SceneListField = ({
   ), [scenes, value]);
 
   return (
-    <Select.Root size={compact ? '1' : undefined} value={selected?.id || value || undefined} { ...rest }>
+    <Select.Root
+      size={compact ? '1' : undefined}
+      value={selected?.id || value || undefined}
+      { ...rest }
+    >
       { compact ? (
         <Select.Trigger variant="ghost" className="[&_.rt-SelectIcon]:hidden">
           <Text size="1" className="dark:text-seashell">
