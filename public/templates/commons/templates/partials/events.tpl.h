@@ -344,7 +344,7 @@ constexpr bn::string_view {{../prefix}}_{{@index}}_music_name = "{{getMusicName 
 constexpr neo::types::play_music_event {{../prefix}}_{{@index}}(
   neo::types::event_type::PLAY_MUSIC,
   {{../prefix}}_{{@index}}_music_name,
-  {{this.volume}},
+  {{valuedef this.volume 100}},
   {{this.loop}}
 );
 {{else if (eq this.type "stop-music")}}
@@ -356,10 +356,10 @@ constexpr bn::string_view {{../prefix}}_{{@index}}_sound_name = "{{getSoundName 
 constexpr neo::types::play_sound_event {{../prefix}}_{{@index}}(
   neo::types::event_type::PLAY_SOUND,
   {{../prefix}}_{{@index}}_sound_name,
-  {{this.volume}},
-  {{this.speed}},
-  {{this.pan}},
-  {{this.priority}}
+  {{valuedef this.volume 100}},
+  {{valuedef this.speed 1}},
+  {{valuedef this.pan 0}},
+  {{valuedef this.priority 32767}}
 );
 {{else if (eq this.type "execute-script")}}
 {{#if this.parameters.length}}
