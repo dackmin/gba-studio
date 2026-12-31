@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.13.2](https://github.com/dackmin/gba-studio/compare/v0.13.1...v0.13.2) (2026-12-31)
+
+### Bug Fixes
+
+* allow play-music & play-sound to have no values ([7f6390d](https://github.com/dackmin/gba-studio/commit/7f6390d3a2d58511085ba940e04462993df408e3))
+* upgrade various deps ([1d91d77](https://github.com/dackmin/gba-studio/commit/1d91d7783956343030f37cec2f06177bba32723b))
+* upgrade various packages ([316e622](https://github.com/dackmin/gba-studio/commit/316e622b5e700997be3c831c4823593e28520cc2))
+
 ## [0.13.1](https://github.com/dackmin/gba-studio/compare/v0.13.0...v0.13.1) (2026-12-11)
 
 ### Bug Fixes
